@@ -1,0 +1,33 @@
+@model GuestHouseBookings.Models.LoginViewModel
+@{
+    ViewData["Title"] = "Login";
+    Layout = "_Layout";
+}
+
+<div class="auth-card">
+    <div class="pg-card">
+        <div class="pg-card-header text-center">Employee Login</div>
+        <div class="pg-card-body">
+            @if (ViewBag.Error != null)
+            {
+                <div class="alert alert-danger py-2">@ViewBag.Error</div>
+            }
+
+            <form method="post">
+                <div class="mb-3">
+                    <label class="form-label" asp-for="Email">Email</label>
+                    <input asp-for="Email" class="form-control" placeholder="name@powergrid.in" required />
+                </div>
+                <div class="mb-3">
+                    <label class="form-label" asp-for="Password">Password</label>
+                    <input asp-for="Password" type="password" class="form-control" required />
+                </div>
+                <button type="submit" class="btn btn-pg-primary w-100">Sign In</button>
+            </form>
+
+            <p class="text-center text-muted small mt-3 mb-0">
+                New employee? <a asp-action="Register">Register here</a>
+            </p>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,69 @@
+﻿@{
+    ViewData["Title"] = "Home";
+    var isAdmin = User.IsInRole("Admin");
+}
+
+<div class="hero-banner">
+    <h1>Guest House Booking Portal</h1>
+    @if (isAdmin)
+    {
+        <p>Manage guest houses, rooms, and employee bookings.</p>
+    }
+    else
+    {
+        <p>Book accommodation at PowerGrid guest houses. View availability and track your bookings.</p>
+    }
+</div>
+
+@if (isAdmin)
+{
+    <div class="row g-3">
+        <div class="col-md-4">
+            <a class="quick-link-card" asp-controller="Admin" asp-action="Dashboard">
+                <div class="link-title">Dashboard</div>
+                <div class="link-desc">View bookings, cancel if needed, see availability.</div>
+                <div class="link-arrow">Open dashboard &rarr;</div>
+            </a>
+        </div>
+        <div class="col-md-4">
+            <a class="quick-link-card" asp-controller="Admin" asp-action="Rooms">
+                <div class="link-title">Manage Rooms</div>
+                <div class="link-desc">Add or remove rooms. Booked rooms cannot be removed.</div>
+                <div class="link-arrow">Manage rooms &rarr;</div>
+            </a>
+        </div>
+        <div class="col-md-4">
+            <a class="quick-link-card" asp-controller="GuestHouse" asp-action="Index">
+                <div class="link-title">Guest Houses</div>
+                <div class="link-desc">View all guest house properties.</div>
+                <div class="link-arrow">View properties &rarr;</div>
+            </a>
+        </div>
+    </div>
+}
+else
+{
+    <div class="row g-3">
+        <div class="col-md-4">
+            <a class="quick-link-card" asp-controller="GuestHouse" asp-action="Index">
+                <div class="link-title">Guest Houses</div>
+                <div class="link-desc">Browse locations and property details.</div>
+                <div class="link-arrow">View properties &rarr;</div>
+            </a>
+        </div>
+        <div class="col-md-4">
+            <a class="quick-link-card" asp-controller="Room" asp-action="Index">
+                <div class="link-title">Available Rooms</div>
+                <div class="link-desc">Check availability and book a room.</div>
+                <div class="link-arrow">Browse rooms &rarr;</div>
+            </a>
+        </div>
+        <div class="col-md-4">
+            <a class="quick-link-card" asp-controller="Booking" asp-action="MyBookings">
+                <div class="link-title">My Bookings</div>
+                <div class="link-desc">View your confirmed and cancelled bookings.</div>
+                <div class="link-arrow">View bookings &rarr;</div>
+            </a>
+        </div>
+    </div>
+}

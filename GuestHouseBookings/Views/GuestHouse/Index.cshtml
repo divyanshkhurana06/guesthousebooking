@@ -1,0 +1,63 @@
+@model List<GuestHouseBookings.DAL.Entities.GuestHouse>
+@using GuestHouseBookings.Helpers
+@{
+    ViewData["Title"] = "Guest Houses";
+    var roomStats = ViewBag.RoomStats as Dictionary<int, GuestHouseRoomStats> ?? new();
+}
+
+<div class="page-header">
+    <h1>Guest Houses</h1>
+    <p>Official PowerGrid accommodation at regional locations. Select a property for address, facilities, and directions.</p>
+</div>
+
+@if (!Model.Any())
+{
+    <div class="pg-card">
+        <div class="pg-card-body text-center py-5">
+            <p class="text-muted mb-0">No guest houses registered yet.</p>
+        </div>
+    </div>
+}
+else
+{
+    <div class="row g-3">
+        @foreach (var guestHouse in Model)
+        {
+            roomStats.TryGetValue(guestHouse.GuestHouseId, out var stats);
+            var available = stats?.Available ?? 0;
+            var total = stats?.Total ?? 0;
+
+            <div class="col-md-6 col-lg-4">
+                <div class="pg-card gh-card h-100">
+                    <div class="pg-card-header">@guestHouse.Location</div>
+                    <div class="pg-card-body d-flex flex-column">
+                        <h5 class="gh-card-title mb-2">@guestHouse.Name</h5>
+                        <p class="gh-card-address small mb-2">@GuestHouseViewHelper.DisplayAddress(guestHouse)</p>
+                        <p class="small text-muted mb-3 flex-grow-1">
+                            @if (string.IsNullOrWhiteSpace(guestHouse.Description))
+                            {
+                                <span>—</span>
+                            }
+                            else if (guestHouse.Description.Length > 120)
+                            {
+                                @(guestHouse.Description[..120] + "…")
+                            }
+                            else
+                            {
+                                @guestHouse.Description
+                            }
+                        </p>
+                        <div class="gh-card-meta small mb-3">
+                            <span class="gh-meta-item">@available of @total rooms free</span>
+                        </div>
+                        <a class="btn btn-sm btn-pg-primary align-self-start"
+                           asp-action="Details"
+                           asp-route-id="@guestHouse.GuestHouseId">
+                            View Details
+                        </a>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+}

@@ -1,0 +1,78 @@
+@model List<GuestHouseBookings.DAL.Entities.Booking>
+@{
+    ViewData["Title"] = "My Bookings";
+}
+
+<div class="page-header">
+    <h1>My Bookings</h1>
+    <p>Your confirmed and cancelled room bookings.</p>
+</div>
+
+@if (!Model.Any())
+{
+    <div class="pg-card">
+        <div class="pg-card-body text-center py-5">
+            <p class="text-muted mb-3">You have no bookings yet.</p>
+            <a class="btn btn-pg-primary" asp-controller="Room" asp-action="Index">Browse Available Rooms</a>
+        </div>
+    </div>
+}
+else
+{
+    <div class="pg-card">
+        <div class="table-responsive">
+            <table class="table pg-table mb-0">
+                <thead>
+                    <tr>
+                        <th>Room</th>
+                        <th>Check-in</th>
+                        <th>Check-out</th>
+                        <th>Amount</th>
+                        <th>Payment</th>
+                        <th>Status</th>
+                        <th>Admin Note</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var booking in Model.OrderByDescending(b => b.BookingId))
+                    {
+                        <tr>
+                            <td>
+                                @(booking.Room?.RoomNumber ?? booking.RoomId.ToString())
+                                <div class="small text-muted">@(booking.Room?.GuestHouse?.Name)</div>
+                            </td>
+                            <td>@booking.CheckInDate.ToString("dd MMM yyyy")</td>
+                            <td>@booking.CheckOutDate.ToString("dd MMM yyyy")</td>
+                            <td>₹@booking.TotalAmount.ToString("N2")</td>
+                            <td>@booking.PaymentMethod</td>
+                            <td>
+                                @if (booking.Status == "Booked")
+                                {
+                                    <span class="badge-available">Booked</span>
+                                }
+                                else if (booking.Status == "Cancelled")
+                                {
+                                    <span class="badge-booked">Cancelled</span>
+                                }
+                                else
+                                {
+                                    <span>@booking.Status</span>
+                                }
+                            </td>
+                            <td>
+                                @if (!string.IsNullOrWhiteSpace(booking.CancelReason))
+                                {
+                                    <span class="small">@booking.CancelReason</span>
+                                }
+                                else
+                                {
+                                    <span class="text-muted">—</span>
+                                }
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+}

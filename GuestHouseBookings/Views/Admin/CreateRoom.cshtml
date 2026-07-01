@@ -1,0 +1,63 @@
+@model GuestHouseBookings.DAL.Entities.Room
+@{
+    ViewData["Title"] = "Add Room";
+    var guestHouses = ViewBag.GuestHouses as List<GuestHouseBookings.DAL.Entities.GuestHouse>;
+}
+
+<div class="page-header">
+    <h1>Add Room</h1>
+    <p>Add a room to an existing guest house.</p>
+</div>
+
+<div class="row justify-content-center">
+    <div class="col-lg-6">
+        <div class="pg-card">
+            <div class="pg-card-body">
+                <form method="post">
+                    <div class="mb-3">
+                        <label class="form-label">Guest House</label>
+                        <select asp-for="GuestHouseId" class="form-select" required>
+                            @foreach (var guestHouse in guestHouses ?? new())
+                            {
+                                <option value="@guestHouse.GuestHouseId">@guestHouse.Name — @guestHouse.Location</option>
+                            }
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Room Number</label>
+                        <input asp-for="RoomNumber" class="form-control" placeholder="e.g. 101" required />
+                    </div>
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label class="form-label">Capacity</label>
+                            <input asp-for="Capacity" class="form-control" type="number" min="1" required />
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Room Type</label>
+                            <select asp-for="RoomType" class="form-select" required>
+                                <option value="Single">Single</option>
+                                <option value="Double">Double</option>
+                                <option value="Suite">Suite</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="mb-3 mt-3">
+                        <label class="form-label">Price per Night (₹)</label>
+                        <input asp-for="PricePerNight" class="form-control" type="number" min="0" step="0.01" placeholder="Leave 0 for default rate by type" />
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Status</label>
+                        <select asp-for="Status" class="form-select">
+                            <option value="Available" selected>Available</option>
+                            <option value="Booked">Booked</option>
+                        </select>
+                    </div>
+                    <div class="d-flex gap-2">
+                        <button type="submit" class="btn btn-pg-accent">Save</button>
+                        <a class="btn btn-outline-secondary" asp-action="Rooms">Cancel</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

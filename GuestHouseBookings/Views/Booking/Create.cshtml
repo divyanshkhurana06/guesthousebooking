@@ -1,0 +1,95 @@
+@model GuestHouseBookings.DAL.Entities.Booking
+@{
+    ViewData["Title"] = "Book Room";
+    var room = ViewBag.Room as GuestHouseBookings.DAL.Entities.Room;
+    var pricePerNight = (decimal)ViewBag.PricePerNight;
+    var today = ViewBag.Today as string ?? DateTime.Today.ToString("yyyy-MM-dd");
+}
+
+<div class="page-header">
+    <h1>Book Room</h1>
+    <p>Enter your stay details. Check-in must be today or later.</p>
+</div>
+
+<div class="booking-steps">
+    <div class="booking-step active">1. Stay Details</div>
+    <div class="booking-step">2. Price &amp; GST</div>
+    <div class="booking-step">3. Payment</div>
+</div>
+
+<div class="row g-4">
+    <div class="col-lg-5">
+        <div class="pg-card">
+            <div class="pg-card-header">Room Details</div>
+            <div class="pg-card-body">
+                <dl class="row mb-0">
+                    <dt class="col-5 text-muted">Room</dt>
+                    <dd class="col-7">@room?.RoomNumber</dd>
+                    <dt class="col-5 text-muted">Guest House</dt>
+                    <dd class="col-7">@room?.GuestHouse?.Name</dd>
+                    <dt class="col-5 text-muted">Type</dt>
+                    <dd class="col-7">@room?.RoomType</dd>
+                    <dt class="col-5 text-muted">Rate</dt>
+                    <dd class="col-7">₹@pricePerNight.ToString("N0") / night</dd>
+                </dl>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-7">
+        <div class="pg-card">
+            <div class="pg-card-header">Stay Information</div>
+            <div class="pg-card-body">
+                <form method="post" asp-action="Review">
+                    <input type="hidden" asp-for="RoomId" />
+
+                    <div asp-validation-summary="All" class="text-danger small mb-3"></div>
+
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label class="form-label" asp-for="CheckInDate">Check-in Date</label>
+                            <input asp-for="CheckInDate" type="date" class="form-control" id="checkInDate"
+                                   min="@today" required />
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label" asp-for="CheckOutDate">Check-out Date</label>
+                            <input asp-for="CheckOutDate" type="date" class="form-control" id="checkOutDate"
+                                   min="@today" required />
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label" asp-for="Purpose">Purpose of Visit</label>
+                            <input asp-for="Purpose" class="form-control" required />
+                        </div>
+                    </div>
+
+                    <div class="mt-4 d-flex gap-2">
+                        <button type="submit" class="btn btn-pg-primary">Continue</button>
+                        <a class="btn btn-outline-secondary" asp-controller="Room" asp-action="Index">Cancel</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        (function () {
+            var checkIn = document.getElementById('checkInDate');
+            var checkOut = document.getElementById('checkOutDate');
+            var today = '@today';
+
+            function updateCheckoutMin() {
+                var inVal = checkIn.value || today;
+                checkOut.min = inVal;
+                if (checkOut.value && checkOut.value <= inVal) {
+                    checkOut.value = '';
+                }
+            }
+
+            checkIn.min = today;
+            checkIn.addEventListener('change', updateCheckoutMin);
+            updateCheckoutMin();
+        })();
+    </script>
+}

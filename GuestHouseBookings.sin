@@ -1,0 +1,28 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "GuestHouseBookings", "GuestHouseBookings\GuestHouseBookings.csproj", "{88827AF1-59AA-440A-805D-2447BD042DED}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "GuestHouseBookings.DAL", "GuestHouseBookings.DAL\GuestHouseBookings.DAL.csproj", "{F6C26657-3DDC-4F8F-AAF7-C297493520EF}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "GuestHouseBookings.BLL", "GuestHouseBookings.BLL\GuestHouseBookings.BLL.csproj", "{D0163F4D-F2BA-4CC7-A3E9-D09862251128}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{88827AF1-59AA-440A-805D-2447BD042DED}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{88827AF1-59AA-440A-805D-2447BD042DED}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{88827AF1-59AA-440A-805D-2447BD042DED}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{88827AF1-59AA-440A-805D-2447BD042DED}.Release|Any CPU.Build.0 = Release|Any CPU
+		{F6C26657-3DDC-4F8F-AAF7-C297493520EF}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{F6C26657-3DDC-4F8F-AAF7-C297493520EF}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{F6C26657-3DDC-4F8F-AAF7-C297493520EF}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{F6C26657-3DDC-4F8F-AAF7-C297493520EF}.Release|Any CPU.Build.0 = Release|Any CPU
+		{D0163F4D-F2BA-4CC7-A3E9-D09862251128}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{D0163F4D-F2BA-4CC7-A3E9-D09862251128}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{D0163F4D-F2BA-4CC7-A3E9-D09862251128}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{D0163F4D-F2BA-4CC7-A3E9-D09862251128}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+EndGlobal

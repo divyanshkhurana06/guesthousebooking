@@ -1,0 +1,69 @@
+@model GuestHouseBookings.Models.BookingReviewViewModel
+@{
+    ViewData["Title"] = "Payment";
+}
+
+<div class="page-header">
+    <h1>Payment</h1>
+    <p>Select how you will pay. Your room will be booked immediately after confirmation.</p>
+</div>
+
+<div class="booking-steps">
+    <div class="booking-step done">1. Stay Details</div>
+    <div class="booking-step done">2. Price &amp; GST</div>
+    <div class="booking-step active">3. Payment</div>
+</div>
+
+<div class="row justify-content-center">
+    <div class="col-lg-7">
+        <div class="pg-card">
+            <div class="pg-card-header">Pay ₹@Model.TotalAmount.ToString("N2")</div>
+            <div class="pg-card-body">
+                <p class="small text-muted mb-3">
+                    @Model.GuestHouseName — Room @Model.RoomNumber<br />
+                    @Model.CheckInDate.ToString("dd MMM yyyy") to @Model.CheckOutDate.ToString("dd MMM yyyy")
+                </p>
+
+                <form method="post" asp-action="Confirm">
+                    <input type="hidden" asp-for="RoomId" />
+                    <input type="hidden" asp-for="RoomNumber" />
+                    <input type="hidden" asp-for="GuestHouseName" />
+                    <input type="hidden" asp-for="RoomType" />
+                    <input type="hidden" asp-for="CheckInDate" />
+                    <input type="hidden" asp-for="CheckOutDate" />
+                    <input type="hidden" asp-for="Purpose" />
+                    <input type="hidden" asp-for="Nights" />
+                    <input type="hidden" asp-for="PricePerNight" />
+                    <input type="hidden" asp-for="BaseAmount" />
+                    <input type="hidden" asp-for="GstRate" />
+                    <input type="hidden" asp-for="GstAmount" />
+                    <input type="hidden" asp-for="TotalAmount" />
+
+                    <div asp-validation-summary="All" class="text-danger small mb-3"></div>
+
+                    <label class="form-label">Payment Method</label>
+                    <div class="mb-3">
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" asp-for="PaymentMethod" value="Cash" id="payCash" required />
+                            <label class="form-check-label" for="payCash">Cash</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" asp-for="PaymentMethod" value="UPI" id="payUpi" />
+                            <label class="form-check-label" for="payUpi">UPI</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" asp-for="PaymentMethod" value="Card" id="payCard" />
+                            <label class="form-check-label" for="payCard">Debit / Credit Card</label>
+                        </div>
+                    </div>
+                    <span asp-validation-for="PaymentMethod" class="text-danger small"></span>
+
+                    <div class="d-flex gap-2 mt-4">
+                        <button type="submit" class="btn btn-pg-accent">Confirm &amp; Book Room</button>
+                        <a class="btn btn-outline-secondary" asp-action="Create" asp-route-roomId="@Model.RoomId">Back</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

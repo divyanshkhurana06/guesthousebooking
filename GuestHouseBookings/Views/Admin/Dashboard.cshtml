@@ -1,0 +1,131 @@
+@model List<GuestHouseBookings.DAL.Entities.Booking>
+@using GuestHouseBookings.BLL.Models
+@{
+    ViewData["Title"] = "Admin Dashboard";
+    var availability = ViewBag.Availability as List<GuestHouseAvailability> ?? new();
+}
+
+<div class="page-header d-flex flex-wrap justify-content-between align-items-start gap-3">
+    <div>
+        <h1>Admin Dashboard</h1>
+        <p>View all bookings and manage guest houses.</p>
+    </div>
+    <div class="d-flex gap-2">
+        <a class="btn btn-pg-accent" asp-action="CreateGuestHouse">Add Guest House</a>
+        <a class="btn btn-pg-primary" asp-action="CreateRoom">Add Room</a>
+        <a class="btn btn-outline-secondary" asp-action="Rooms">Manage Rooms</a>
+    </div>
+</div>
+
+<div class="row g-3 mb-4">
+    <div class="col-md-6">
+        <div class="stat-card approved">
+            <div class="stat-value">@ViewBag.Booked</div>
+            <div class="stat-label">Active Bookings</div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="stat-card rejected">
+            <div class="stat-value">@ViewBag.Cancelled</div>
+            <div class="stat-label">Cancelled Bookings</div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4">
+    <div class="col-lg-4">
+        <div class="pg-card">
+            <div class="pg-card-header">Rooms Left</div>
+            <div class="pg-card-body">
+                @foreach (var gh in availability)
+                {
+                    <div class="availability-item">
+                        <div>
+                            <div class="gh-name">@gh.Name</div>
+                            <div class="gh-location">@gh.Location</div>
+                        </div>
+                        <div class="availability-count">
+                            <span class="count @(gh.AvailableRooms == 0 ? "none" : "")">@gh.AvailableRooms</span>
+                            <div class="total">of @gh.TotalRooms</div>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-8">
+        <div class="pg-card">
+            <div class="pg-card-header">All Bookings</div>
+            <div class="table-responsive">
+                <table class="table pg-table mb-0">
+                    <thead>
+                        <tr>
+                            <th>Employee</th>
+                            <th>Room</th>
+                            <th>Dates</th>
+                            <th>Purpose</th>
+                            <th>Amount</th>
+                            <th>Payment</th>
+                            <th>Status</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var booking in Model.OrderByDescending(b => b.BookingId))
+                        {
+                            <tr>
+                                <td>
+                                    <strong>@(booking.User?.Name ?? "Unknown")</strong>
+                                    <div class="small text-muted">@(booking.User?.Email)</div>
+                                </td>
+                                <td>
+                                    @(booking.Room?.RoomNumber ?? booking.RoomId.ToString())
+                                    <div class="small text-muted">@(booking.Room?.GuestHouse?.Name)</div>
+                                </td>
+                                <td class="small">
+                                    @booking.CheckInDate.ToString("dd MMM") — @booking.CheckOutDate.ToString("dd MMM yyyy")
+                                </td>
+                                <td class="small">
+                                    @(string.IsNullOrWhiteSpace(booking.Purpose) ? "—" : booking.Purpose)
+                                </td>
+                                <td>₹@booking.TotalAmount.ToString("N2")</td>
+                                <td>@booking.PaymentMethod</td>
+                                <td>
+                                    @if (booking.Status == "Booked")
+                                    {
+                                        <span class="badge-available">Booked</span>
+                                    }
+                                    else if (booking.Status == "Cancelled")
+                                    {
+                                        <span class="badge-booked">Cancelled</span>
+                                    }
+                                    else
+                                    {
+                                        <span>@booking.Status</span>
+                                    }
+                                </td>
+                                <td>
+                                    @if (booking.Status == "Booked")
+                                    {
+                                        <a class="btn btn-sm btn-outline-danger" asp-action="Cancel" asp-route-id="@booking.BookingId">Cancel</a>
+                                    }
+                                    else if (!string.IsNullOrWhiteSpace(booking.CancelReason))
+                                    {
+                                        <span class="small text-muted" title="@booking.CancelReason">Reason given</span>
+                                    }
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+            @if (!Model.Any())
+            {
+                <div class="pg-card-body">
+                    <p class="text-muted mb-0">No bookings yet.</p>
+                </div>
+            }
+        </div>
+    </div>
+</div>

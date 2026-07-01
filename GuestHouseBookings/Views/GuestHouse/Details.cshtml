@@ -1,0 +1,102 @@
+@model GuestHouseBookings.DAL.Entities.GuestHouse
+@using GuestHouseBookings.Helpers
+@{
+    ViewData["Title"] = Model.Name;
+    var facilities = GuestHouseViewHelper.FacilityList(Model);
+    var totalRooms = (int)(ViewBag.TotalRooms ?? 0);
+    var availableRooms = (int)(ViewBag.AvailableRooms ?? 0);
+    var isAdmin = User.IsInRole("Admin");
+}
+
+<div class="page-header">
+    <h1>@Model.Name</h1>
+    <p class="mb-0">@Model.Location</p>
+</div>
+
+<div class="row g-4">
+    <div class="col-lg-8">
+        <div class="pg-card mb-4">
+            <div class="pg-card-header">About</div>
+            <div class="pg-card-body">
+                <p class="mb-0">@Model.Description</p>
+            </div>
+        </div>
+
+        <div class="pg-card mb-4">
+            <div class="pg-card-header">Facilities</div>
+            <div class="pg-card-body">
+                @if (facilities.Length == 0)
+                {
+                    <p class="text-muted mb-0 small">No facilities listed.</p>
+                }
+                else
+                {
+                    <ul class="gh-facility-list mb-0">
+                        @foreach (var facility in facilities)
+                        {
+                            <li>@facility</li>
+                        }
+                    </ul>
+                }
+            </div>
+        </div>
+
+        <div class="pg-card">
+            <div class="pg-card-header">Timings &amp; Contact</div>
+            <div class="pg-card-body">
+                <dl class="row mb-0 gh-contact-list">
+                    <dt class="col-sm-4">Check-in</dt>
+                    <dd class="col-sm-8">@(string.IsNullOrWhiteSpace(Model.CheckInTime) ? "—" : Model.CheckInTime)</dd>
+                    <dt class="col-sm-4">Check-out</dt>
+                    <dd class="col-sm-8">@(string.IsNullOrWhiteSpace(Model.CheckOutTime) ? "—" : Model.CheckOutTime)</dd>
+                    @if (!string.IsNullOrWhiteSpace(Model.ContactPhone))
+                    {
+                        <dt class="col-sm-4">Contact</dt>
+                        <dd class="col-sm-8">@Model.ContactPhone</dd>
+                    }
+                </dl>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-4">
+        <div class="pg-card mb-4">
+            <div class="pg-card-header">Location</div>
+            <div class="pg-card-body">
+                <p class="gh-address-block mb-3">@GuestHouseViewHelper.DisplayAddress(Model)</p>
+                <p class="small text-muted mb-3">Area: @Model.Location</p>
+                <a class="btn btn-pg-accent w-100"
+                   href="@GuestHouseViewHelper.DirectionsUrl(Model)"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    Get Directions
+                </a>
+            </div>
+        </div>
+
+        <div class="pg-card mb-4">
+            <div class="pg-card-header">Rooms</div>
+            <div class="pg-card-body text-center">
+                <div class="gh-room-stat">
+                    <span class="gh-room-stat-num">@availableRooms</span>
+                    <span class="gh-room-stat-label">available now</span>
+                </div>
+                <p class="small text-muted mb-0">@totalRooms rooms at this property</p>
+            </div>
+        </div>
+
+        <div class="pg-card">
+            <div class="pg-card-body d-grid gap-2">
+                @if (!isAdmin)
+                {
+                    <a class="btn btn-pg-primary" asp-controller="Room" asp-action="Index">Book a Room</a>
+                }
+                else
+                {
+                    <a class="btn btn-pg-primary" asp-controller="Room" asp-action="Index">View Rooms</a>
+                }
+                <a class="btn btn-outline-secondary" asp-action="Index">Back to Guest Houses</a>
+            </div>
+        </div>
+    </div>
+</div>

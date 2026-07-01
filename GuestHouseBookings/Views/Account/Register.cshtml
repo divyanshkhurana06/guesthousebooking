@@ -1,0 +1,35 @@
+@model GuestHouseBookings.Models.RegisterViewModel
+@{
+    ViewData["Title"] = "Register";
+}
+
+<div class="auth-card">
+    <div class="pg-card">
+        <div class="pg-card-header text-center">Employee Registration</div>
+        <div class="pg-card-body">
+            <form method="post">
+                <div class="mb-3">
+                    <label class="form-label" asp-for="EmployeeId">Employee ID</label>
+                    <input asp-for="EmployeeId" class="form-control" required />
+                </div>
+                <div class="mb-3">
+                    <label class="form-label" asp-for="Name">Full Name</label>
+                    <input asp-for="Name" class="form-control" required />
+                </div>
+                <div class="mb-3">
+                    <label class="form-label" asp-for="Email">Email</label>
+                    <input asp-for="Email" class="form-control" type="email" required />
+                </div>
+                <div class="mb-3">
+                    <label class="form-label" asp-for="Password">Password</label>
+                    <input asp-for="Password" type="password" class="form-control" required />
+                </div>
+                <button type="submit" class="btn btn-pg-primary w-100">Create Account</button>
+            </form>
+
+            <p class="text-center text-muted small mt-3 mb-0">
+                Already registered? <a asp-action="Login">Sign in</a>
+            </p>
+        </div>
+    </div>
+</div>

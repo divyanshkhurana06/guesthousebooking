@@ -1,0 +1,131 @@
+@model List<GuestHouseBookings.DAL.Entities.Room>
+@using GuestHouseBookings.BLL.Models
+@{
+    ViewData["Title"] = "Available Rooms";
+    var availability = ViewBag.Availability as List<GuestHouseAvailability> ?? new();
+    var isAdmin = User.IsInRole("Admin");
+}
+
+<div class="page-header">
+    <h1>@(isAdmin ? "Room Availability" : "Available Rooms")</h1>
+    <p>
+        @if (isAdmin)
+        {
+            <span>Overview of all rooms. Employees book from their own account.</span>
+        }
+        else
+        {
+            <span>Select a room to book. Availability updates when rooms are booked or freed.</span>
+        }
+    </p>
+</div>
+
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger">@TempData["Error"]</div>
+}
+
+<div class="row g-4">
+    <div class="col-lg-4">
+        <div class="pg-card availability-panel">
+            <div class="pg-card-header d-flex justify-content-between align-items-center">
+                <span>Rooms Left by Guest House</span>
+            </div>
+            <div class="pg-card-body" id="availability-list">
+                @foreach (var gh in availability)
+                {
+                    var countClass = gh.AvailableRooms == 0 ? "none" : gh.AvailableRooms <= 2 ? "low" : "";
+                    <div class="availability-item" data-guest-house-id="@gh.GuestHouseId">
+                        <div>
+                            <div class="gh-name">@gh.Name</div>
+                            <div class="gh-location">@gh.Location</div>
+                        </div>
+                        <div class="availability-count">
+                            <span class="count @countClass">@gh.AvailableRooms</span>
+                            <div class="total">of @gh.TotalRooms</div>
+                        </div>
+                    </div>
+                }
+                @if (!availability.Any())
+                {
+                    <p class="text-muted mb-0 small">No guest houses registered yet.</p>
+                }
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-8">
+        <div class="pg-card">
+            <div class="pg-card-header">Room Listing</div>
+            <div class="table-responsive">
+                <table class="table pg-table mb-0">
+                    <thead>
+                        <tr>
+                            <th>Room</th>
+                            <th>Guest House</th>
+                            <th>Type</th>
+                            <th>Capacity</th>
+                            <th>Rate/Night</th>
+                            <th>Status</th>
+                            @if (!isAdmin)
+                            {
+                                <th></th>
+                            }
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var room in Model)
+                        {
+                            var rate = room.PricePerNight > 0
+                                ? room.PricePerNight
+                                : room.RoomType.ToLowerInvariant() switch
+                                {
+                                    "suite" => 2500m,
+                                    "double" => 1500m,
+                                    "single" => 1000m,
+                                    _ => 1200m
+                                };
+                            <tr data-room-id="@room.RoomId">
+                                <td><strong>@room.RoomNumber</strong></td>
+                                <td>@room.GuestHouse?.Name</td>
+                                <td>@room.RoomType</td>
+                                <td>@room.Capacity</td>
+                                <td>₹@rate.ToString("N0")</td>
+                                <td class="room-status">
+                                    @if (room.Status == "Available")
+                                    {
+                                        <span class="badge-available">Available</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge-booked">Booked</span>
+                                    }
+                                </td>
+                                @if (!isAdmin)
+                                {
+                                    <td class="room-action">
+                                        @if (room.Status == "Available")
+                                        {
+                                            <a class="btn btn-sm btn-pg-accent"
+                                               href="/Booking/Create?roomId=@room.RoomId">Book</a>
+                                        }
+                                        else
+                                        {
+                                            <span class="text-muted small">Unavailable</span>
+                                        }
+                                    </td>
+                                }
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+            @if (!Model.Any())
+            {
+                <div class="pg-card-body">
+                    <p class="text-muted mb-0">No rooms available. Contact admin to add rooms.</p>
+                </div>
+            }
+        </div>
+    </div>
+</div>

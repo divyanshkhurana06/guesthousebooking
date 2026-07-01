@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="GuestHouseBookings.BLL/GuestHouseBookings.BLL.csproj" />
+  <Project Path="GuestHouseBookings.DAL/GuestHouseBookings.DAL.csproj" />
+  <Project Path="GuestHouseBookings/GuestHouseBookings.csproj" />
+</Solution>

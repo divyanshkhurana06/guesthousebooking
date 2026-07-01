@@ -1,0 +1,81 @@
+@model GuestHouseBookings.Models.BookingReviewViewModel
+@{
+    ViewData["Title"] = "Price & GST Review";
+    var gstPercent = (Model.GstRate * 100).ToString("0");
+}
+
+<div class="page-header">
+    <h1>Price &amp; GST Review</h1>
+    <p>Review the charges before proceeding to payment.</p>
+</div>
+
+<div class="booking-steps">
+    <div class="booking-step done">1. Stay Details</div>
+    <div class="booking-step active">2. Price &amp; GST</div>
+    <div class="booking-step">3. Payment</div>
+</div>
+
+<div class="row g-4">
+    <div class="col-lg-5">
+        <div class="pg-card">
+            <div class="pg-card-header">Booking Summary</div>
+            <div class="pg-card-body">
+                <dl class="row mb-0 small">
+                    <dt class="col-5 text-muted">Room</dt>
+                    <dd class="col-7">@Model.RoomNumber</dd>
+                    <dt class="col-5 text-muted">Guest House</dt>
+                    <dd class="col-7">@Model.GuestHouseName</dd>
+                    <dt class="col-5 text-muted">Check-in</dt>
+                    <dd class="col-7">@Model.CheckInDate.ToString("dd MMM yyyy")</dd>
+                    <dt class="col-5 text-muted">Check-out</dt>
+                    <dd class="col-7">@Model.CheckOutDate.ToString("dd MMM yyyy")</dd>
+                    <dt class="col-5 text-muted">Nights</dt>
+                    <dd class="col-7">@Model.Nights</dd>
+                </dl>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-7">
+        <div class="pg-card">
+            <div class="pg-card-header">Charge Breakdown</div>
+            <div class="pg-card-body">
+                <div class="price-summary mb-4">
+                    <div class="price-row">
+                        <span>Room tariff (₹@Model.PricePerNight.ToString("N2") × @Model.Nights night@(Model.Nights > 1 ? "s" : ""))</span>
+                        <span>₹@Model.BaseAmount.ToString("N2")</span>
+                    </div>
+                    <div class="price-row">
+                        <span>GST @gstPercent%</span>
+                        <span>₹@Model.GstAmount.ToString("N2")</span>
+                    </div>
+                    <div class="price-row total">
+                        <span>Total Payable</span>
+                        <span>₹@Model.TotalAmount.ToString("N2")</span>
+                    </div>
+                </div>
+
+                <form method="post" asp-action="Payment">
+                    <input type="hidden" asp-for="RoomId" />
+                    <input type="hidden" asp-for="RoomNumber" />
+                    <input type="hidden" asp-for="GuestHouseName" />
+                    <input type="hidden" asp-for="RoomType" />
+                    <input type="hidden" asp-for="CheckInDate" />
+                    <input type="hidden" asp-for="CheckOutDate" />
+                    <input type="hidden" asp-for="Purpose" />
+                    <input type="hidden" asp-for="Nights" />
+                    <input type="hidden" asp-for="PricePerNight" />
+                    <input type="hidden" asp-for="BaseAmount" />
+                    <input type="hidden" asp-for="GstRate" />
+                    <input type="hidden" asp-for="GstAmount" />
+                    <input type="hidden" asp-for="TotalAmount" />
+
+                    <div class="d-flex gap-2">
+                        <button type="submit" class="btn btn-pg-accent">Continue to Payment</button>
+                        <a class="btn btn-outline-secondary" asp-action="Create" asp-route-roomId="@Model.RoomId">Back</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

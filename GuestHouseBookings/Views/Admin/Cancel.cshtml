@@ -1,0 +1,35 @@
+@model GuestHouseBookings.DAL.Entities.Booking
+@{
+    ViewData["Title"] = "Cancel Booking";
+}
+
+<div class="page-header">
+    <h1>Cancel Booking</h1>
+    <p>Provide a reason. The employee will see this on their bookings page.</p>
+</div>
+
+<div class="row justify-content-center">
+    <div class="col-lg-6">
+        <div class="pg-card">
+            <div class="pg-card-body">
+                <p><strong>Employee:</strong> @Model.User?.Name (@Model.User?.Email)</p>
+                <p><strong>Room:</strong> @Model.Room?.RoomNumber at @Model.Room?.GuestHouse?.Name</p>
+                <p><strong>Dates:</strong> @Model.CheckInDate.ToString("dd MMM yyyy") — @Model.CheckOutDate.ToString("dd MMM yyyy")</p>
+                <p><strong>Purpose:</strong> @(string.IsNullOrWhiteSpace(Model.Purpose) ? "—" : Model.Purpose)</p>
+
+                <form method="post" class="mt-4">
+                    <input type="hidden" name="id" value="@Model.BookingId" />
+                    <div class="mb-3">
+                        <label class="form-label">Reason for cancellation</label>
+                        <textarea name="reason" class="form-control" rows="3" required
+                                  placeholder="e.g. Room needed for senior official visit"></textarea>
+                    </div>
+                    <div class="d-flex gap-2">
+                        <button type="submit" class="btn btn-danger">Cancel Booking</button>
+                        <a class="btn btn-outline-secondary" asp-action="Dashboard">Back</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

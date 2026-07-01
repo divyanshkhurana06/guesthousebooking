@@ -1,0 +1,37 @@
+@model GuestHouseBookings.DAL.Entities.Room
+
+<h1>Room Details</h1>
+
+<hr />
+
+<p>
+    <strong>Room Number:</strong>
+    @Model.RoomNumber
+</p>
+
+<p>
+    <strong>Capacity:</strong>
+    @Model.Capacity
+</p>
+
+<p>
+    <strong>Room Type:</strong>
+    @Model.RoomType
+</p>
+
+<p>
+    <strong>Status:</strong>
+    @Model.Status
+</p>
+
+<br />
+
+<a href="/Booking/Create?roomId=@Model.RoomId"
+   class="btn btn-primary">
+    Book Room
+</a>
+
+<a href="/Room/Index"
+   class="btn btn-secondary">
+    Back
+</a>

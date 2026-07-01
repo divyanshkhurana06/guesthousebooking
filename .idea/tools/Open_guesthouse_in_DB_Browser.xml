@@ -1,0 +1,9 @@
+<toolSet name="External Tools">
+  <tool name="Open in DB Browser" description="Open guesthouse.db in DB Browser for SQLite" showInMainMenu="false" showInEditor="false" showInProject="true" showInSearchPopup="false" disabled="false" useConsole="false" showConsoleOnStdOut="false" showConsoleOnStdErr="false" synchronizeAfterRun="true">
+    <exec>
+      <option name="COMMAND" value="/usr/bin/open" />
+      <option name="PARAMETERS" value="-a &quot;DB Browser for SQLite&quot; &quot;$ProjectFileDir$/GuestHouseBookings/guesthouse.db&quot;" />
+      <option name="WORKING_DIRECTORY" value="$ProjectFileDir$" />
+    </exec>
+  </tool>
+</toolSet>
